@@ -1,16 +1,14 @@
-"""Fifth snooze: the alarm clock finally texts back.
+"""Fifth snooze: the alarm clock resigns and starts documenting.
 
-It has rung, waited, rung again, and now files its complaint
-in one dry line aimed at both sleeper and future self.
-Revised after a local run: the complaint-against-both-of-us
-ending stays, because the alarm is implicated too.
+Iteration after a near-bottom round: sharper resignation angle,
+the day is now officially a group project.
 """
 
 from pathlib import Path
 
 TEXT_FROM_ALARM = (
-    "Fifth snooze. Fine. I will just lie here screaming politely while "
-    "your future self files a complaint against both of us."
+    "Fifth snooze. I am not waking you anymore, I am just documenting "
+    "the exact moment your day became a group project."
 )
 GATE = 139
 
