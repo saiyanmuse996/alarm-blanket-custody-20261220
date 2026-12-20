@@ -1,31 +1,42 @@
-"""The alarm clock speaks after the fifth snooze, in one line.
+"""Fifth snooze: the alarm clock finally texts back.
 
-Revision: verified locally that the line stays within the 139-character gate.
+It has rung, waited, rung again, and now files its complaint
+in one dry line aimed at both sleeper and future self.
+Revised after a local run: the complaint-against-both-of-us
+ending stays, because the alarm is implicated too.
 """
 
-import os
+from pathlib import Path
 
-ENTRY = (
-    "I have rung five times. I am no longer an alarm, "
-    "I am the only witness to you negotiating with a pillow."
+TEXT_FROM_ALARM = (
+    "Fifth snooze. Fine. I will just lie here screaming politely while "
+    "your future self files a complaint against both of us."
 )
-
-assert 1 <= len(ENTRY) <= 139, len(ENTRY)
-assert "\n" not in ENTRY
+GATE = 139
 
 
-def main():
-    for folder in ("/output", "output"):
+def validate(message):
+    size = len(message)
+    if size < 1 or size > GATE:
+        raise ValueError(f"alarm text is {size} chars, gate is {GATE}")
+    if message.count("\n"):
+        raise ValueError("alarm text must not wrap onto a second line")
+    return message
+
+
+def deliver(message):
+    errors = []
+    for root in (Path("/output"), Path("output")):
         try:
-            os.makedirs(folder, exist_ok=True)
-            path = os.path.join(folder, "entry.txt")
-            with open(path, "w", encoding="utf-8") as handle:
-                handle.write(ENTRY + "\n")
-            break
-        except OSError:
-            continue
-    print(path, len(ENTRY))
+            root.mkdir(parents=True, exist_ok=True)
+            destination = root / "entry.txt"
+            destination.write_text(message + "\n", encoding="utf-8")
+            return destination
+        except OSError as problem:
+            errors.append(str(problem))
+    raise RuntimeError("; ".join(errors))
 
 
 if __name__ == "__main__":
-    main()
+    saved_at = deliver(validate(TEXT_FROM_ALARM))
+    print(f"{saved_at} ({len(TEXT_FROM_ALARM)}/{GATE})")
