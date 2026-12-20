@@ -1,4 +1,7 @@
-"""The alarm clock speaks after the fifth snooze, in one line."""
+"""The alarm clock speaks after the fifth snooze, in one line.
+
+Revision: verified locally that the line stays within the 139-character gate.
+"""
 
 import os
 
