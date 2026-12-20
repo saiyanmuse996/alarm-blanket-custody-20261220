@@ -22,6 +22,12 @@ def resignation_notice() -> str:
     return f"snooze {SNOOZE_COUNT}: " + "; ".join(lines)
 
 
+PILLOW_TESTIMONY = "the pillow saw everything and said nothing"
+BLANKET_CUSTODY = "blanket retained by sleeper, negotiations failed"
+FUTURE_SELF_COMPLAINT = "filed in advance, expected within the hour"
+BEEP_POLICY = "one polite beep per minute, forever, apparently"
+
+
 def validate(message):
     size = len(message)
     if size < 1 or size > GATE:
