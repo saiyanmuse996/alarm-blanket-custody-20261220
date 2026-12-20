@@ -1,7 +1,7 @@
 """Fifth snooze: the alarm clock resigns and starts documenting.
 
-Iteration after a near-bottom round: sharper resignation angle,
-the day is now officially a group project.
+It is no longer waking anyone. It is keeping records, and
+the day has officially become a group project.
 """
 
 from pathlib import Path
