@@ -11,6 +11,15 @@ TEXT_FROM_ALARM = (
     "the exact moment your day became a group project."
 )
 GATE = 139
+SNOOZE_COUNT = 5
+ALARM_STATUS = "resigned, effective immediately, still beeping"
+DAY_OWNERSHIP = "shared custody between sleeper and future self"
+EVIDENCE_LOG = "timestamped, witnessed by the pillow"
+
+
+def resignation_notice() -> str:
+    lines = [ALARM_STATUS, DAY_OWNERSHIP, EVIDENCE_LOG]
+    return f"snooze {SNOOZE_COUNT}: " + "; ".join(lines)
 
 
 def validate(message):
